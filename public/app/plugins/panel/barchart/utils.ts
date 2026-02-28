@@ -26,15 +26,8 @@ import {
   TooltipDisplayMode,
   VizOrientation,
 } from '@grafana/schema';
-import {
-  FIXED_UNIT,
-  ScaleDirection,
-  ScaleOrientation,
-  StackingMode,
-  UPlotConfigBuilder,
-  measureText,
-} from '@grafana/ui';
-import { AxisProps, UPLOT_AXIS_FONT_SIZE, getStackingGroups } from '@grafana/ui/internal';
+import { ScaleDirection, ScaleOrientation, StackingMode, UPlotConfigBuilder, measureText } from '@grafana/ui';
+import { AxisProps, UPLOT_AXIS_FONT_SIZE, getStackingGroups, buildScaleKey } from '@grafana/ui/internal';
 
 import { setClassicPaletteIdxs } from '../timeseries/utils';
 
@@ -349,7 +342,7 @@ export const prepConfig = ({ series, totalSeries, color, orientation, options, t
 
     const customConfig: FieldConfig = { ...defaultFieldConfig, ...field.config.custom };
 
-    const scaleKey = field.config.unit || FIXED_UNIT;
+    const scaleKey = buildScaleKey(field.config, field.type);
     const colorMode = getFieldColorModeForField(field);
     const scaleColor = getFieldSeriesColor(field, theme);
     const seriesColor = scaleColor.color;
